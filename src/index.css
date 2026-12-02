@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+/* ───────── Identidad visual Future Tech ─────────
+   Marco azul oscuro + panel blanco + tarjetas pastel planas.
+   La separación se logra con color, no con sombras. */
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  /* Marca */
+  --color-violet-brand: #8054f6;
+  --color-lavender: #b69aff;
+  --color-sky-brand: #75d9f5;
+  --color-navy: #171a35;
+  --color-navy-soft: #262a4d;
+  --color-canvas: #f1f0ff;
+
+  /* Tarjetas pastel */
+  --color-pastel-sky: #e2f5fc;
+  --color-pastel-lilac: #ece4ff;
+  --color-pastel-orchid: #f6e7fb;
+  --color-pastel-peri: #e3e8ff;
+
+  /* Neutros */
+  --color-ink-50: #f7f7fb;
+  --color-ink-100: #efeff5;
+  --color-ink-200: #e2e2ec;
+  --color-ink-300: #c4c5d6;
+  --color-ink-400: #8a8ca5;
+  --color-ink-500: #676985;
+  --color-ink-600: #45475f;
+
+  --color-up: #2ea36b;
+  --color-down: #e0475b;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-pop: pop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-slide-in: slide-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-reveal: reveal 1.1s cubic-bezier(0.45, 0, 0.2, 1) 0.15s both;
+
+  @keyframes reveal {
+    /* Márgenes negativos para no recortar el tooltip que sobresale del área */
+    from { clip-path: inset(-80px 100% -12px -40px); }
+    to { clip-path: inset(-80px -40px -12px -40px); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-navy antialiased;
+    font-feature-settings: 'tnum' 0;
+  }
+  ::selection {
+    background: #b69aff66;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.scroll-soft::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-soft::-webkit-scrollbar-thumb {
+  background: var(--color-ink-200);
+  border-radius: 999px;
+}
+.scroll-soft::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

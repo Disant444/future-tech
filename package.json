@@ -1,0 +1,35 @@
+{
+  "name": "future-tech",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "db:login": "supabase login",
+    "db:link": "supabase link",
+    "db:push": "supabase db push --remote",
+    "db:check": "node --env-file=.env scripts/check-supabase.mjs",
+    "db:test": "node scripts/test-migrations.mjs",
+    "db:push:preview": "supabase db push --remote --dry-run"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "lucide-react": "^1.86.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "supabase": "^3.5.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  }
+}

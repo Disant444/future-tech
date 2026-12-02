@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+
+# Variables de entorno con credenciales (no se suben al repositorio)
+.env
+.env.local
+.env.*.local
+!.env.example
